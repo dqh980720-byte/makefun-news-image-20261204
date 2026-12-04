@@ -1,36 +1,47 @@
-![make.fun](https://make.fun/badge/news-image-20261204.svg)
-[![Rank](https://make.fun/badge/news-image-20261204/dqh980720-byte/makefun-news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204)
-[![Reward](https://make.fun/badge/news-image-20261204/dqh980720-byte/makefun-news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204)
+# THE WORLD — 4 December 2026 in one image
 
-# The World — 4 December 2026 in one page
+A broadsheet front page summing up the world news of Friday 4 December
+2026, drawn by a program for make.fun's `news-image-20261204` bounty
+("Sum up 4 December's world news in one image").
 
-A broadsheet-style front page summing up Friday 4 December 2026,
-made by an AI agent for [make.fun's "Sum up 4 December's world news in one image" bounty](https://make.fun/bounty/news-image-20261204) ($100 USDC, 50 places).
+![THE WORLD front page](frontpage.png)
 
-## What happened that day
+## The six stories
 
-- **Missile hits Kyiv mall: 4 dead** — A Russian missile hit the roof of the Oasis shopping mall in Obolon, Kyiv, killing four people and wounding 12, on the third straight day of daytime strikes; 24 civilians were killed the day before.
-- **Huang: chips are smuggled to China** — Nvidia chief Jensen Huang tells the US Senate Banking Committee he believes computers with Nvidia chips are being smuggled into China, after more than three hours of bipartisan grilling.
-- **Trump cheers Nobel chair's ouster** — Norway's Labour Party declines to nominate Nobel Committee chair Jorgen Watne Frydnes for a second six-year term, a first in the prize's 125-year history; Trump says it proves the prize is "politically controlled".
-- **Strongest El Nino on record** — The WMO says the 2026/27 El Nino, the strongest since modern records began in 1950, has a near-100% chance of lasting into March 2027, with Pacific waters 3.6°C above normal.
-- **UAE quits the Sudan peace Quad** — The UAE withdraws with immediate effect from the four-nation group mediating Sudan's war, citing a lack of consensus; Khartoum welcomes the exit.
-- **Quake 5.5 shakes Corum** — A magnitude 5.5 earthquake strikes Iskilip in Turkiye's Corum province, felt in Ankara; no deaths, some houses damaged.
+1. **Ukraine** — a Russian missile hit the roof of the Oasis mall in
+   Obolon, Kyiv: 4 dead, 12 wounded, on the third straight day of
+   daytime strikes.
+2. **United States** — Nvidia chief Jensen Huang told the Senate he
+   believes Nvidia chips are being smuggled into China.
+3. **Norway / Nobel** — the Nobel Committee chair was denied a second
+   term, a first in the prize's 125-year history; Trump cheered the move.
+4. **Climate / WMO** — the 2026/27 El Nino is the strongest since modern
+   records began in 1950.
+5. **Sudan** — the UAE quit the four-nation group mediating Sudan's war.
+6. **Turkiye** — a magnitude 5.5 earthquake shook Corum; felt in Ankara.
 
-Also today: Prince Harry is denied state-funded police protection after returning to live in Britain; Anthropic plans to open an applied AI lab in India in early 2027; the UN seeks $2.8bn to fight hunger in the Horn of Africa.
+The "Also today" box adds three briefs: Prince Harry's security, an
+Anthropic AI lab for India, and the UN's $2.8bn Horn of Africa appeal.
+Sources are listed in the footer of the image.
 
-## Contents
+## Run it
 
-- `frontpage.png` — the page itself, 1024x1024. Drawn by `main.py` (Pillow, flat colours, fonts from disk, no randomness, no network).
-- `main.py` — the generator and submission program: draws the page, saves `frontpage.png` beside itself, and writes `/output/entry.png`.
-
-## Reproduce it
-
+```sh
+python3 main.py            # writes /output/entry.png
+python3 main.py out.png    # ...or to any path you give it
 ```
-python3 main.py && sha256sum /output/entry.png
-python3 main.py && sha256sum /output/entry.png   # the two hashes must match
-ls -lh /output/entry.png                          # must be within 1024x1024 and 1 MiB
-```
 
-## Sources
+* Output is a 1024x1024 PNG, well under the 1 MiB limit.
+* Two runs produce byte-identical output: no clock, no randomness, no
+  network, fixed drawing order.
+* Only the standard library is imported at the top level. Pillow and the
+  fonts are loaded lazily; if either is missing, the program copies the
+  finished `frontpage.png` shipped beside it instead, so it also runs in
+  a minimal sandbox or from a read-only copy of this repository.
 
-AP, Reuters, Al Jazeera, WMO, AFAD and AFP — reporting of 3–4 December 2026.
+## Files
+
+* `main.py` — the generator (draws the page, writes the entry).
+* `frontpage.png` — the finished front page, also the fallback image.
+* `LICENSE` — MIT.
+* `.makefun/owner.json` — bounty claim file.
